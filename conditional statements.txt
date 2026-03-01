@@ -1,0 +1,892 @@
+1- Print Many Hello World 
+Write a program which prints 1000 "Hello World".
+
+Input
+There is no input for this problem.
+
+Output
+The output consists of 1000 lines. Print "Hello World" in each line.
+
+Inputcopy	Outputcopy
+No input
+Hello World
+Hello World
+Hello World
+Hello World
+Hello World
+Hello World
+Hello World
+.
+.
+.
+.
+.
+.
+Hello World
+
+
+public class Main {
+    public static void main(String[] args) {
+        int x =1; 
+       
+        while (x<=1000) {
+            System.out.println("Hello World");
+             x++;  
+        }
+    }
+}
+
+
+2.Small, Large, or Equal 
+
+Write a program which prints small/large/equal relation of given two integers a and b.
+
+Input
+Two integers a and b separated by a single space are given in a line.
+
+Output
+For given two integers a and b, print
+
+a < b
+if a is less than b,
+
+a > b
+if a is greater than b, and
+
+a == b
+if a equals to b.
+
+Constraints
+-1000 ≤ a, b ≤ 1000
+Inputcopy	Outputcopy
+1 2
+a < b
+Inputcopy	Outputcopy
+4 3
+a > b
+Inputcopy	Outputcopy
+5 5
+a == b
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int a = scanner.nextInt();
+        int b = scanner.nextInt();
+        
+        if (a < b) {
+            System.out.println("a < b");
+        }
+        if (a > b) {
+            System.out.println("a > b");
+        }
+        if (a == b) {
+            System.out.println("a == b");
+        }
+        
+        scanner.close();
+    }
+}
+
+
+3.Divide the apples - 2 
+n schoolchildren divide 
+k
+k apples evenly, the residue remains in the basket. How many apples remain in the basket?
+
+Input
+Two positive integers 
+n
+n and 
+k
+k not greater than 
+1500
+1500 — rarely are there more pupils in school, and where to find such a basket?
+
+Output
+Print the number of apples in the basket.
+
+Examples
+Inputcopy	Outputcopy
+3
+14
+2
+
+Inputcopy	Outputcopy
+10
+100
+0
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int children = sc.nextInt();
+        int apples = sc.nextInt();
+        System.out.println(apples % children);
+    }
+}
+
+4.Chef is not feeling well today. He measured his body temperature using a thermometer and it came out to be 
+X
+X °F.
+
+A person is said to have fever if his body temperature is strictly greater than 
+98
+98 °F.
+
+Determine if Chef has fever or not.
+
+Input Format
+The first line contains a single integer 
+T
+T — the number of test cases. Then the test cases follow.
+The first and only line of each test case contains one integer 
+X
+X - the body temperature of Chef in °F.
+Output Format
+For each test case, output YES if Chef has fever. Otherwise, output NO.
+
+You may print each character of YES and NO in uppercase or lowercase (for example, yes, yEs, Yes will be considered identical).
+
+Constraints
+1
+≤
+T
+≤
+10
+1≤T≤10
+94
+≤
+X
+≤
+103
+94≤X≤103
+Sample 1
+Inputcopy	Outputcopy
+3
+98
+100
+96
+NO
+YES
+NO
+**Test Case 1**: Since 
+X
+=
+98
+X=98 is not greater than 
+98
+98, Chef does not have fever.
+Test Case 2: Since 
+X
+=
+100
+X=100 is greater than 
+98
+98, Chef has fever.
+
+Test Case 3: Since 
+X
+=
+96
+X=96 is not greater than 
+98
+98, Chef does not have fever.  
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        for (int i = 0; i < t; i++) {
+            int x = sc.nextInt(); 
+            if (x > 98) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
+        } 
+        sc.close();
+    }
+}
+
+5.lunchtime
+Chef has his lunch only between 
+1
+1 pm and 
+4
+4 pm (both inclusive).
+
+Given that the current time is 
+X
+X pm, find out whether it is lunchtime for Chef.
+
+Input Format
+The first line of input will contain a single integer 
+T
+T, the number of test cases. Then the test cases follow.
+Each test case contains a single line of input, containing one integer 
+X
+X.
+Output Format
+For each test case, print in a single line 
+YES
+YES if it is lunchtime for Chef. Otherwise, print 
+NO
+NO.
+
+You may print each character of the string in either uppercase or lowercase (for example, the strings 
+YeS
+YeS, 
+yEs
+yEs, 
+yes
+yes and 
+YES
+YES will all be treated as identical).
+
+Constraints
+1
+≤
+T
+≤
+12
+1≤T≤12
+1
+≤
+X
+≤
+12
+1≤X≤12
+Sample 1
+Inputcopy	Outputcopy
+3
+1
+7
+3
+YES
+NO
+YES
+**Test case 
+1
+1:** Lunchtime is between 
+1
+1 pm and 
+4
+4 pm (both inclusive). Since 
+1
+1 pm lies within lunchtime, the answer is 
+YES
+YES.
+Test case 
+2
+2: Lunchtime is between 
+1
+1 pm and 
+4
+4 pm (both inclusive). Since 
+7
+7 pm lies outside lunchtime, the answer is 
+NO
+NO.
+
+Test case 
+3
+3: Lunchtime is between 
+1
+1 pm and 
+4
+4 pm (both inclusive). Since 
+3
+3 pm lies within lunchtime, the answer is 
+YES
+YES
+
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        int[] lunchHours = {1, 2, 3, 4};     
+        for (int i = 0; i < t; i++) {
+            int x = sc.nextInt();
+            boolean isLunchTime = false;
+            for (int hour : lunchHours) {
+                if (x == hour) {
+                    isLunchTime = true;
+                    break;
+                }
+            }
+            System.out.println(isLunchTime ? "YES" : "NO");
+        }  
+        sc.close();
+    }
+}
+
+
+
+6.Is it hot or cold 
+Chef considers the climate HOT if the temperature is above 
+20
+20, otherwise he considers it COLD. You are given the temperature 
+C
+C, find whether the climate is HOT or COLD.
+
+Input Format
+The first line of input will contain a single integer 
+T
+T, denoting the number of test cases.
+The first and only line of each test case contains a single integer, the temperature 
+C
+C.
+Output Format
+For each test case, print on a new line whether the climate is HOT or COLD.
+
+You may print each character of the string in either uppercase or lowercase (for example, the strings hOt, hot, Hot, and HOT will all be treated as identical).
+
+Constraints
+1
+≤
+T
+≤
+50
+1≤T≤50
+0
+≤
+C
+≤
+40
+0≤C≤40
+Sample 1
+Inputcopy	Outputcopy
+2
+21
+16
+HOT
+COLD
+**Test case 
+1
+1:** The temperature is 
+21
+21, which is more than 
+20
+20. So, Chef considers the climate `HOT`.
+Test case 
+2
+2: The temperature is 
+16
+16, which is not more than 
+20
+20. So, Chef considers the climate COLD.
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        for (int i = 0; i < t; i++) {
+            int c = sc.nextInt();
+            if (c > 20) 
+                System.out.println("HOT");
+            else 
+                System.out.println("COLD");
+        }
+        sc.close();
+    }
+}
+
+7. Discount 
+Alice buys a toy with a selling price of 
+100
+100 rupees. There is a discount of 
+x
+x percent on the toy. Find the amount Alice needs to pay for it.
+
+Input Format
+The first line of input will contain a single integer 
+T
+T, denoting the number of test cases.
+The first and only line of each test case contains a single integer, 
+x
+x — the discount on the toy.
+Output Format
+For each test case, output on a new line the price that Alice needs to pay.
+
+Constraints
+1
+≤
+T
+≤
+100
+1≤T≤100
+0
+≤
+x
+<
+100
+0≤x<100
+Sample 1
+
+Inputcopy	Outputcopy
+4
+5
+9
+11
+21
+95
+
+91
+
+89
+
+79
+
+**Test case 
+1
+1:** The discount is 
+5
+5 percent, i.e. 
+5
+5 rupees. So, Alice will have to pay 
+100
+−
+5
+=
+95
+100−5=95 rupees.
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        int counter = 0;
+        while (counter < t) {
+            int discount = sc.nextInt();
+            System.out.println(100 - discount);
+            counter++;
+        }
+        sc.close();
+    }
+}
+
+8.Battery Low 
+
+Chef’s phone shows a Battery Low notification if the battery level is 
+15
+%
+15% or less.
+
+Given that the battery level of Chef’s phone is 
+X
+%
+X%, determine whether it would show a Battery low notification.
+
+Input Format
+First line will contain 
+T
+T, number of test cases. Then the test cases follow.
+Each test case contains a single line of input, an integer 
+X
+X, denoting the battery level of the phone.
+Output Format
+For each test case, output in a single line 
+Yes
+Yes, if the battery level is 
+15
+%
+15% or below. Otherwise, print 
+No
+No.
+
+You may print each character of 
+Yes
+Yes and 
+No
+No in uppercase or lowercase (for example, 
+YeS
+YeS, 
+YES
+YES, 
+yes
+yes will be considered identical).
+
+Constraints
+1
+≤
+T
+≤
+100
+1≤T≤100
+1
+≤
+X
+≤
+100
+1≤X≤100
+Subtasks
+Subtask #1 (100 points): original constraints
+
+Sample 1
+Inputcopy	Outputcopy
+3
+15
+3
+65
+Yes
+Yes
+No
+**Test Case 1:** The battery level is 
+15
+15. Thus, it would show a battery low notification.
+Test Case 2: The battery level is 
+3
+3, which is less than 
+15
+15. Thus, it would show a battery low notification.
+
+Test Case 3: The battery level is 
+65
+65, which is greater than 
+15
+15. Thus, it would not show a battery low notification.
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        for (int i = 0; i < t; i++) {
+            int x = sc.nextInt();
+            if (x <= 15) {
+                System.out.println("Yes");
+            } else {
+                System.out.println("No");
+            }
+        }
+        sc.close();
+    }
+}
+
+ 9.Minimum Pizzas
+
+Each pizza consists of 
+4
+4 slices. There are 
+N
+N friends and each friend needs exactly 
+X
+X slices.
+
+Find the minimum number of pizzas they should order to satisfy their appetite.
+
+Input Format
+The first line of input will contain a single integer 
+T
+T, denoting the number of test cases.
+Each test case consists of two integers 
+N
+N and 
+X
+X, the number of friends and the number of slices each friend wants respectively.
+Output Format
+For each test case, output the minimum number of pizzas required.
+
+Constraints
+1
+≤
+T
+≤
+100
+1≤T≤100
+1
+≤
+N
+,
+X
+≤
+10
+1≤N,X≤10
+Sample 1
+Inputcopy	Outputcopy
+4
+1 5
+2 6
+4 3
+3 5
+2
+3
+3
+4
+**Test case 
+1
+1:** There is only 
+1
+1 friend who requires 
+5
+5 slices. If he orders 
+1
+1 pizza, he will get only 
+4
+4 slices. Thus, at least 
+2
+2 pizzas should be ordered to have required number of slices.
+Test case 
+2
+2: There are 
+2
+2 friends who require 
+6
+6 slices each. Thus, total 
+12
+12 slices are required. To get 
+12
+12 slices, they should order 
+3
+3 pizzas.
+
+Test case 
+3
+3: There are 
+4
+4 friends who require 
+3
+3 slices each. Thus, total 
+12
+12 slices are required. To get 
+12
+12 slices, they should order 
+3
+3 pizzas.
+
+Test case 
+4
+4: There are 
+3
+3 friends who require 
+5
+5 slices each. Thus, total 
+15
+15 slices are required. To get 
+15
+15 slices, they should order at least 
+4
+4 pizzas.
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt(); 
+        for (int i = 0; i < t; i++) {
+            int n = sc.nextInt();
+            int x = sc.nextInt();
+            int totalSlices = n * x;
+            int pizzas = totalSlices / 4;
+            if (totalSlices % 4 != 0) {
+                pizzas++;
+            }
+            System.out.println(pizzas);
+        }
+        sc.close();
+    }
+}
+
+
+
+10,Sugarcane Juice Business
+
+While Alice was drinking sugarcane juice, she started wondering about the following facts:
+
+The juicer sells each glass of sugarcane juice for 
+50
+50 coins.
+He spends 
+20
+%
+20% of his total income on buying sugarcane.
+He spends 
+20
+%
+20% of his total income on buying salt and mint leaves.
+He spends 
+30
+%
+30% of his total income on shop rent.
+Alice wonders, what is the juicer’s profit (in coins) when he sells 
+N
+N glasses of sugarcane juice?
+
+Input Format
+The first line of input will contain an integer 
+T
+T — the number of test cases. The description of 
+T
+T test cases follows.
+The first and only line of each test case contains an integer 
+N
+N, as described in the problem statement.
+Output Format
+For each test case, output on a new line the juicer’s profit when he sells 
+N
+N glasses of juice.
+
+Constraints
+1
+≤
+T
+≤
+1000
+1≤T≤1000
+1
+≤
+N
+≤
+10
+6
+1≤N≤10 
+6
+ 
+Sample 1
+Inputcopy	Outputcopy
+4
+2
+4
+5
+10
+30
+60
+75
+150
+**Test case 
+1
+1**: The total income is 
+50
+×
+2
+=
+100
+50×2=100 coins. The juicer spends 
+20
+20 coins on sugarcane, 
+20
+20 coins on salt and mint leaves and 
+30
+30 coins on rent. Thus, the profit is 
+100
+−
+(
+20
++
+20
++
+30
+)
+=
+30
+100−(20+20+30)=30 coins.
+Test case 
+2
+2: The total income is 
+50
+×
+4
+=
+200
+50×4=200 coins. The juicer spends 
+40
+40 coins on sugarcane, 
+40
+40 coins on salt and mint leaves and 
+60
+60 coins on rent. Thus, the profit is 
+200
+−
+(
+40
++
+40
++
+60
+)
+=
+60
+200−(40+40+60)=60 coins.
+
+Test case 
+3
+3: The total income is 
+50
+×
+5
+=
+250
+50×5=250 coins. The juicer spends 
+50
+50 coins on sugarcane, 
+50
+50 coins on salt and mint leaves and 
+75
+75 coins on rent. Thus, the profit is 
+250
+−
+(
+50
++
+50
++
+75
+)
+=
+75
+250−(50+50+75)=75 coins.
+
+Test case 
+4
+4: The total income is 
+50
+×
+10
+=
+500
+50×10=500 coins. The juicer spends 
+100
+100 coins on sugarcane, 
+100
+100 coins on salt and mint leaves and 
+150
+150 coins on rent. Thus, the profit is 
+500
+−
+(
+100
++
+100
++
+150
+)
+=
+150
+500−(100+100+150)=150 coins.
+
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        for (int i = 0; i < t; i++) {
+            long n = sc.nextLong();  
+            long totalIncome = n * 50;
+            long totalExpenses = totalIncome * 70 / 100;
+            long profit = totalIncome - totalExpenses;
+            System.out.println(profit);
+        }
+        sc.close();
+    }
+}
+
