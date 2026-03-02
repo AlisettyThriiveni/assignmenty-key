@@ -171,6 +171,218 @@ public static void main(String\[] args) {
 
         System.out.println(count);
     }
-
 }}
 
+3.Given a string, reverse the given string in-place and then print it.
+Note: Do not use any inbuilt functions/libraries for your main logic.
+
+Input Format
+
+Input contains a string S, consisting of ascii characters.
+
+Constraints
+
+1 <= len(s) <= 100
+
+Output Format
+
+Print the reversed string.
+
+Inputcopy	Outputcopy
+fdsrd
+drsdf
+Explanation 0
+
+Self Explanatory
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner(System.in);
+        String str = sc.nextLine();
+        
+        char[] arr = str.toCharArray();
+        
+        int start = 0;
+        int end = arr.length - 1;
+        
+        while (start < end) {
+            char temp = arr[start];
+            arr[start] = arr[end];
+            arr[end] = temp;
+            
+            start++;
+            end--;
+        }
+        
+        System.out.println(new String(arr));
+        
+        sc.close();
+    }
+}
+
+4.odd even index
+
+Given a string, print all the letters present at odd index, followed by the letters present at even index.
+
+Input Format
+
+Input contains a string S, consisting of ascii characters.
+
+Constraints
+
+1 <= len(S) <= 100
+
+Output Format
+
+Print letters present at odd index, followed by the letters present at even index.
+
+Inputcopy	Outputcopy
+afdg5tg
+fgtad5g
+Explanation 0
+
+Self Explanatory
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner(System.in);
+        
+      
+        String str = sc.nextLine();
+        
+        String oddIndexChars = "";
+        String evenIndexChars = "";
+    
+        for (int i = 0; i < str.length(); i++) {
+            
+            if (i % 2 == 1) {   // Odd index
+                oddIndexChars += str.charAt(i);
+            } else {            // Even index
+                evenIndexChars += str.charAt(i);
+            }
+        }
+        
+      
+        System.out.println(oddIndexChars + evenIndexChars);
+        
+        sc.close();
+    }
+}
+
+5.occuence of a character 
+Given a sentence S and a character ch, count occurrence of the given character in the sentence
+
+Input Format
+
+First line of input contains a sentence - S and second line of input contains a single lowercase character - ch.
+
+Constraints
+
+1 <= len(S) <= 100
+
+Output Format
+
+Print count of the given character in the sentence.
+
+Inputcopy	Outputcopy
+Data Structures & Algorithms
+s
+2
+Explanation 0
+
+Self Explanatory
+
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String sentence = sc.nextLine();
+        char ch = sc.nextLine().charAt(0);
+        int count = 0;
+        for (int i = 0; i < sentence.length(); i++) {
+            if (sentence.charAt(i) == ch) {
+                count++;
+            }
+        }
+        System.out.println(count);
+        sc.close();
+    }
+}
+6.vowels in a string
+
+Given a string, check if it contains only vowels.
+Input Format
+Input contains a string S, consisting of lowercase and uppercase characters.
+Constraints
+1 <= len(S) <= 100
+Output Format
+Print "Yes" if string contains only vowels, "No" Otherwise.
+Inputcopy	Outputcopy
+SmartInterviews
+No
+Explanation 0
+Self Explanatory
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String str = sc.nextLine();
+        boolean onlyVowels = true;
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            if (!(ch == 'a' || ch == 'e' || ch == 'i' || 
+                  ch == 'o' || ch == 'u' ||
+                  ch == 'A' || ch == 'E' || ch == 'I' || 
+                  ch == 'O' || ch == 'U')) {
+                
+                onlyVowels = false;
+                break;
+            }
+        }
+        
+        if (onlyVowels) {
+            System.out.println("Yes");
+        } else {
+            System.out.println("No");
+        }
+        
+        sc.close();
+    }
+}
+
+7.digits in a string
+Given a string, check if it contains only digits.
+
+Input Format
+
+Input contains a string S, consisting of ascii characters.
+
+Constraints
+
+1 <= len(S) <= 100
+
+Output Format
+
+Print "Yes" if string contains only digits, "No" otherwise.
+
+Inputcopy	Outputcopy
+123456786543
+Yes
+Explanation 0
+
+Self Explanatory
+
+Inputcopy	Outputcopy
+"Smart-Interviews"
+No
+Explanation 1
+
+Self Explanatory
